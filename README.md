@@ -26,23 +26,38 @@ tournament-scoreboard/
 
 - Standings Tab: The standings tab is a tab that will show the results of each of the teams that you entered. These results are randomly generated numbers between 0-100 for the wins so it is completely random what team will end up winning. It is 100 games that each team ends up playing and whatever team has the highest win/loss ratio will be the winner. The teams are placed from first to last place on the standings tab. You can see the teams wins and losses. The standings tab will display the name of each team and their performance throughout the 100 games they played.
 ## Example Output
-'''text
 Teams Tab:
+
 Add a Team:
+
 | Team |  
+
 | Noob |
+
 | Pro  |
+
 |Hacker|
+
 Add Team(button)
+
 Save Team (button)
+
 Load Team (button)
+
 Delete Team (button)
+
    Exit (button)
+
 Standings Tab:
+
 Placement | Team | W | L | W/L Ratio
+
 |    1    | Noob |89| 11 | 8.09
+
 |    2    | Pro  |45| 55 | .82
+
 |    3    |Hacker|23| 77 | .30
-'''
+
 -The top of these guis will have the two tabs teams and standings.
+
 -Also (button) is to represent that it's supposed to be a button not that I'll actually put (button) in the GUI.
