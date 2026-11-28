@@ -1,7 +1,6 @@
 #pragma once
 #include <string>
 #include <vector>
-
 class Team {
     public:
         explicit Team(const std::string& teamName);
@@ -12,6 +11,8 @@ class Team {
         void addWin();
         void addDraw();
         void addLoss();
+        void setWins(int wins);
+        void setLosses(int losses);
 
     private:
         std::string m_name;
@@ -60,7 +61,7 @@ class Tournament {
         const std::vector<Team>& getTeams() const;
         const std::vector<Match>& getMatches() const;
         int pointsFor(const Team& team) const;
-
+        void removeTeam(const std::string &name);
     private:
         std::vector<Team> m_teams;
         std::vector<Match> m_matches;
