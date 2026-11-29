@@ -1,0 +1,71 @@
+#pragma once
+#include <string>
+#include <vector>
+class Team {
+    public:
+        explicit Team(const std::string& teamName);
+        const std::string& getName() const;
+        int getWins() const; //gets the number of wins
+        int getDraws() const; // gets the number of draws
+        int getLosses() const; // gets the number of losses
+        void addWin(); //Used to add wins
+        void addDraw(); //Used to add draws
+        void addLoss(); //Used to add losses
+        void setWins(int wins); //Used to find the amount of wins
+        void setLosses(int losses); //Used to find the amount of losses
+//shows every function that will be called and used at some point in the code
+    private:
+        std::string m_name;
+        int m_wins = 0;
+        int m_draws = 0;
+        int m_losses = 0;
+        //sets wins, draws, losses to zero
+};
+
+class Match {
+    public:
+        Match(const std::string& first, const std::string& second, int score1, int score2);
+        const std::string& getFirstTeam() const; //makes them const so the number can't be changed
+        const std::string& getSecondTeam() const;
+        int getFirstScore() const;
+        int getSecondScore() const; //gets the scores for the first and second team by using getters.
+    
+    private:
+        std::string m_firstTeam; //sets the different team name to strings so they can be a name instead of a number.
+        std::string m_secondTeam;
+        int m_firstScore; //integer representing the first score
+        int m_secondScore; // integer representing the second score
+};
+
+class ScoringRule {
+    public:
+        virtual ~ScoringRule() = default; //scoring rule was used for points but I replaced it with the win/loss ratio to decide which team woins
+        virtual int calculatePoints(int wins, int draws, int losses) const = 0; //set wins draws and losses to zero.
+};
+
+class WinLossRule : public ScoringRule {
+    public:
+        int calculatePoints(int wins, int draws, int losses) const override;
+};
+
+class WinDrawLossRule : public ScoringRule {
+    public:
+        int calculatePoints(int wins, int draws, int losses) const override;
+};
+
+class Tournament {
+    public:
+        explicit Tournament(const ScoringRule& scoringRule);
+        void registerTeam(const std::string& name);
+        void recordMatch(const std::string& first, const std::string& second, int score1, int score2);
+        void printStandings() const;
+        const std::vector<Team>& getTeams() const;
+        const std::vector<Match>& getMatches() const;
+        int pointsFor(const Team& team) const;
+        void removeTeam(const std::string &name);
+    private:
+        std::vector<Team> m_teams;
+        std::vector<Match> m_matches;
+        const ScoringRule& m_rule;
+        int findTeam(const std::string& name) const;
+};
